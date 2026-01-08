@@ -1,4 +1,5 @@
 import asyncio
+import os
 
 from autogen_agentchat.agents import AssistantAgent
 from autogen_agentchat.conditions import TextMentionTermination
@@ -23,7 +24,7 @@ async def main():
                                             env={
                                                 "JIRA_URL": "https://pvivek6651.atlassian.net/",
                                                 "JIRA_USERNAME": "pvivek6651@gmail.com",
-                                                "JIRA_API_TOKEN": "ATATT3xFfGF0MhYdp380WH5qWgnSia7L46CahX1ANe9lAu9vtDq7-DqtgEVnLU3fuNCxsWgSGd00KkCyMd_7kJ0ZFOhVEnx17kfOtXrXMADsv3kMKjoa3SFIMEqsEMEfq0TDfvo0PtWdKxvAxy-vUJxEV0OctBPG8RAm5wOWZJIHJU1zCBvhhAw=E9143B57",
+                                                "JIRA_API_TOKEN": f"{os.getenv('JIRA_API_TOKEN')}",
                                                 "JIRA_PROJECTS_FILTER": "PAR"
                                             }, read_timeout_seconds=60 )
 
